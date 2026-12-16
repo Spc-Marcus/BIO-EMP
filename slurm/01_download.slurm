@@ -20,7 +20,7 @@ conda activate ~/env_emp
 mkdir -p data/raw data/proteomes_raw data/gff
 
 # 3. Téléchargement, espèce par espèce
-tail -n +2 config/especes.tsv | cut -f1 | while read -r espece; do
+tail -n +2 conf/especes.tsv | cut -f1 | while read -r espece; do
     id=$(echo "$espece" | tr ' ' '_')          # Zootoca vivipara -> Zootoca_vivipara
     echo "=== $id"
 
