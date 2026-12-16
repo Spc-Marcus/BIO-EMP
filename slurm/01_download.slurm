@@ -30,8 +30,8 @@ set -euo pipefail
 PROJET=${SLURM_SUBMIT_DIR:-$(pwd)}
 cd "$PROJET"
 
-ESPECES=config/especes.tsv          # colonne 1 = nom d'espèce, ligne 1 = en-tête
-RESUME=config/especes_ncbi.tsv      # sortie : résumé NCBI par espèce
+ESPECES=conf/especes.tsv          # colonne 1 = nom d'espèce, ligne 1 = en-tête
+RESUME=conf/especes_ncbi.tsv      # sortie : résumé NCBI par espèce
 RAW=data/raw                        # archives zip de NCBI
 PROTEOMES=data/proteomes_raw        # protein.faa renommés Genre_espece.faa
 GFF=data/gff                        # annotations renommées Genre_espece.gff
