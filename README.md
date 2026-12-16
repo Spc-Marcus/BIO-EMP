@@ -54,3 +54,13 @@ L'échantillon est construit par **paires** : chaque vivipare est accompagné d'
 > ```bash
 > datasets summary genome taxon "Xenopus tropicalis" --annotated --reference
 > ```
+
+## 4. Pipeline
+ 
+```
+NCBI ──► protéomes ──► 1 isoforme/gène ──► OrthoFinder ──► orthologues 1:1
+                                                              │
+         arbre d'espèces ◄── IQ-TREE ◄── concaténation ◄── MAFFT + trimAl
+              │
+              └──► + modes de reproduction ──► reconstruction ancestrale ──► nombre d'origines
+```
