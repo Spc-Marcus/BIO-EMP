@@ -8,7 +8,7 @@
 
 # Étape 2a — Un alignement (MAFFT) et un arbre (IQ-TREE) par orthogroupe en copie unique
 # (adapté de l'Example_5 du TP)
-# Entrée : results/orthofinder/Results_*/Single_Copy_Orthologue_Sequences/*.fa
+# Entrée : data/single_copy/*.fa (un FASTA par orthogroupe en copie unique, écrit par 03)
 # Sortie : results/gene_trees/alignements/OGxxxx.aln
 #          results/gene_trees/arbres/OGxxxx.treefile
 #
@@ -27,7 +27,12 @@ if ! command -v mafft > /dev/null || [ -z "$IQTREE" ]; then
     exit 1
 fi
 
-INDIR=$(ls -d results/orthofinder/Results_*/Single_Copy_Orthologue_Sequences | head -n 1)
+INDIR=data/single_copy
+if [ -z "$(ls $INDIR/*.fa 2> /dev/null)" ]; then
+    echo "ERREUR : aucun fichier dans $INDIR. Lancer d'abord :"
+    echo "  python3 scripts/single_copy_fasta.py results/orthofinder/Results_*/Orthogroups/Orthogroups.tsv data/proteomes data/single_copy"
+    exit 1
+fi
 mkdir -p results/gene_trees/alignements results/gene_trees/arbres
 
 # Les gènes de cette tâche : le 1er, le 51e, le 101e... pour la tâche 1, etc.
