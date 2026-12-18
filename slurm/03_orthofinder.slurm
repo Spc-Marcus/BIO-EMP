@@ -9,6 +9,7 @@
 # Étape 1 — Inférence des orthologies avec OrthoFinder (commande du TP)
 # Entrée  : data/proteomes/*.fa
 # Sortie  : results/orthofinder/Results_*/
+#           data/single_copy/OGxxxxxxx.fa (un FASTA par orthogroupe en copie unique)
 # Lancement depuis la racine du projet : sbatch slurm/03_orthofinder.slurm
 # Attention : OrthoFinder refuse un dossier de sortie qui existe déjà.
 #             Pour relancer : rm -rf results/orthofinder
@@ -26,6 +27,10 @@ mkdir -p results
 
 orthofinder -t $SLURM_CPUS_PER_TASK -M dendroblast -S diamond -1 -X \
     -o results/orthofinder -f data/proteomes
+
+# Un FASTA par orthogroupe en copie unique, pour l'étape 2a
+python3 scripts/single_copy_fasta.py results/orthofinder/Results_*/Orthogroups/Orthogroups.tsv \
+    data/proteomes data/single_copy
 
 echo "=== Terminé"
 cat results/orthofinder/Results_*/Comparative_Genomics_Statistics/Statistics_Overall.tsv | head -n 20
