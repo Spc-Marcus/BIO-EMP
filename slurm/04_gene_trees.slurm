@@ -5,7 +5,6 @@
 #SBATCH --array=1-50
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=4G
-#SBATCH --time=12:00:00
 
 # Étape 2a — Un alignement (MAFFT) et un arbre (IQ-TREE) par orthogroupe en copie unique
 # (adapté de l'Example_5 du TP)
